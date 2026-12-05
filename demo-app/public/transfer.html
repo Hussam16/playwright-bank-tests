@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Demo Bank - Transfer</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>Demo Bank</header>
+  <main>
+    <h1>Transfer money</h1>
+    <form id="transfer-form">
+      <label for="from-account">From account</label>
+      <select id="from-account">
+        <option value="1002003004">Current - 1002003004</option>
+        <option value="1002003005">Savings - 1002003005</option>
+      </select>
+      <label for="beneficiary">To beneficiary</label>
+      <select id="beneficiary" data-qa="beneficiary-select">
+        <option value="">Choose...</option>
+        <option value="ahmed">Ahmed Ali</option>
+        <option value="mona">Mona Samir</option>
+        <option value="khaled">Khaled Nabil</option>
+      </select>
+      <label for="amount">Amount</label>
+      <input id="amount" name="amount" placeholder="Enter amount">
+      <input id="note" name="note" placeholder="Optional note">
+      <button type="submit" data-testid="submit-transfer">Send</button>
+      <button type="button" class="btn-cancel" onclick="location.href='/dashboard.html'">Cancel</button>
+    </form>
+    <p id="result" role="status"></p>
+  </main>
+  <script>
+    document.getElementById('transfer-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ben = document.getElementById('beneficiary');
+      const amount = document.getElementById('amount').value;
+      const result = document.getElementById('result');
+      if (!ben.value || !amount) {
+        result.textContent = 'Please choose a beneficiary and enter an amount';
+        return;
+      }
+      result.textContent = 'Transfer of EGP ' + amount + ' to ' + ben.options[ben.selectedIndex].text + ' submitted';
+    });
+  </script>
+</body>
+</html>

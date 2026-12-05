@@ -16,5 +16,5 @@ test('Valid user can log in', async ({ page }) => {
   await page.getByLabel('Password').fill('Pass@123');
   await page.getByRole('button', { name: 'Login' }).click();
 
-  await expect(page.getByRole('heading')).toHaveText('Welcome, Hossam');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome, Hossam');
 });

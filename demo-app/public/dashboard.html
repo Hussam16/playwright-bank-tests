@@ -7,12 +7,38 @@
 </head>
 <body>
   <header>Demo Bank</header>
-  <main>
+  <main class="wide">
     <h1>Welcome, Hossam</h1>
+    <p id="session-info">Session started</p>
     <p>Current account: <span id="account-number">1002003004</span></p>
     <p>Available balance</p>
-    <p class="balance" id="balance">EGP 25,000.00</p>
+    <p class="balance" id="balance" data-testid="balance">EGP 25,000.00</p>
+    <a href="/transfer.html" class="nav-link">Transfer money</a>
+
+    <h2>Recent transactions</h2>
+    <table data-qa="transactions-table">
+      <thead>
+        <tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2026-12-01</td><td>Salary</td><td class="amount credit">+15,000.00</td><td>Completed</td><td><button class="btn-details">Details</button></td></tr>
+        <tr><td>2026-12-02</td><td>Electricity bill</td><td class="amount debit">-850.00</td><td>Completed</td><td><button class="btn-details">Details</button></td></tr>
+        <tr><td>2026-12-03</td><td>Transfer to Ahmed</td><td class="amount debit">-2,000.00</td><td>Pending</td><td><button class="btn-details">Details</button></td></tr>
+      </tbody>
+    </table>
+    <p id="details-box" role="status"></p>
+
     <button onclick="location.href='/'">Logout</button>
   </main>
+  <script>
+    // The session id changes on every page load (like many real apps)
+    const s = document.getElementById('session-info');
+    s.id = 'session-' + Math.floor(Math.random() * 100000);
+    document.querySelectorAll('.btn-details').forEach(b => b.addEventListener('click', () => {
+      const cells = b.closest('tr').querySelectorAll('td');
+      document.getElementById('details-box').textContent =
+        cells[1].textContent + ' | ' + cells[2].textContent + ' | ' + cells[3].textContent;
+    }));
+  </script>
 </body>
 </html>
