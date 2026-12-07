@@ -25,6 +25,12 @@
       <label for="amount">Amount</label>
       <input id="amount" name="amount" placeholder="Enter amount">
       <input id="note" name="note" placeholder="Optional note">
+      <fieldset>
+        <legend>Transfer speed</legend>
+        <label><input type="radio" name="speed" value="standard" checked> Standard (free)</label>
+        <label><input type="radio" name="speed" value="instant"> Instant (EGP 5 fee)</label>
+      </fieldset>
+      <label><input type="checkbox" id="save-favorite"> Save as favorite beneficiary</label>
       <button type="submit" data-testid="submit-transfer">Send</button>
       <button type="button" class="btn-cancel" onclick="location.href='dashboard.html'">Cancel</button>
     </form>
@@ -40,7 +46,10 @@
         result.textContent = 'Please choose a beneficiary and enter an amount';
         return;
       }
-      result.textContent = 'Transfer of EGP ' + amount + ' to ' + ben.options[ben.selectedIndex].text + ' submitted';
+      let msg = 'Transfer of EGP ' + amount + ' to ' + ben.options[ben.selectedIndex].text + ' submitted';
+      if (document.querySelector('input[name="speed"]:checked').value === 'instant') msg += ' (instant)';
+      if (document.getElementById('save-favorite').checked) msg += ' and saved to favorites';
+      result.textContent = msg;
     });
   </script>
 </body>
