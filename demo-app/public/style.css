@@ -16,3 +16,10 @@ td button, .btn-cancel { width: auto; margin-top: 0; padding: 4px 8px; font-size
 .btn-cancel { background: #fff; color: #0b3d91; border: 1px solid #0b3d91; margin-top: 10px; width: 100%; padding: 10px; font-size: 16px; }
 .credit { color: #1e7d32; }
 .debit { color: #c0392b; }
+.field-label { display: block; margin-top: 12px; font-size: 14px; }
+.fake-select { position: relative; margin-top: 4px; }
+#lang { border: 1px solid #8a94a6; border-radius: 4px; padding: 8px; cursor: pointer; background: #fff; }
+#lang::after { content: "\25BE"; float: right; color: #555; }
+#lang-list { border: 1px solid #8a94a6; border-top: 0; border-radius: 0 0 4px 4px; background: #fff; }
+#lang-list [role="option"] { padding: 8px; cursor: pointer; }
+#lang-list [role="option"]:hover, #lang-list [aria-selected="true"] { background: #e8eefb; }
