@@ -31,6 +31,16 @@
         <label><input type="radio" name="speed" value="instant"> Instant (EGP 5 fee)</label>
       </fieldset>
       <label><input type="checkbox" id="save-favorite"> Save as favorite beneficiary</label>
+      <!-- A FAKE dropdown: built from <div>s, not a real <select> (like many real apps) -->
+      <span id="lang-label" class="field-label">Receipt language</span>
+      <div class="fake-select">
+        <div id="lang" role="combobox" aria-labelledby="lang-label" aria-expanded="false" aria-controls="lang-list" tabindex="0">English</div>
+        <div id="lang-list" role="listbox" aria-labelledby="lang-label" hidden>
+          <div role="option" aria-selected="true">English</div>
+          <div role="option" aria-selected="false">Arabic</div>
+          <div role="option" aria-selected="false">French</div>
+        </div>
+      </div>
       <button type="submit" data-testid="submit-transfer">Send</button>
       <button type="button" class="btn-cancel" onclick="location.href='dashboard.html'">Cancel</button>
     </form>
@@ -49,8 +59,23 @@
       let msg = 'Transfer of EGP ' + amount + ' to ' + ben.options[ben.selectedIndex].text + ' submitted';
       if (document.querySelector('input[name="speed"]:checked').value === 'instant') msg += ' (instant)';
       if (document.getElementById('save-favorite').checked) msg += ' and saved to favorites';
+      const lang = document.getElementById('lang').textContent;
+      if (lang !== 'English') msg += ' (receipt in ' + lang + ')';
       result.textContent = msg;
     });
+    // Fake dropdown: click the box to open the list, click an option to choose it
+    const box = document.getElementById('lang');
+    const list = document.getElementById('lang-list');
+    box.addEventListener('click', () => {
+      list.hidden = !list.hidden;
+      box.setAttribute('aria-expanded', String(!list.hidden));
+    });
+    list.querySelectorAll('[role="option"]').forEach(opt => opt.addEventListener('click', () => {
+      box.textContent = opt.textContent;
+      list.querySelectorAll('[role="option"]').forEach(o => o.setAttribute('aria-selected', String(o === opt)));
+      list.hidden = true;
+      box.setAttribute('aria-expanded', 'false');
+    }));
   </script>
 </body>
 </html>
