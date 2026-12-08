@@ -10,6 +10,7 @@ test("TC-TRF-02: Transfer in arabic language", async ({ page }) => {
 
   // ER2 The box (8) shows English , and the list (12) is hidden.
   await expect(languageBox).toHaveText("English");
+  await expect(languageList).toBeHidden();
 
   //Click the Receipt language box (8).
   await languageBox.click();
@@ -24,6 +25,7 @@ test("TC-TRF-02: Transfer in arabic language", async ({ page }) => {
 
   await expect(languageBox).toHaveText("Arabic");
   await expect(languageList).toBeHidden();
+  
 
   //In To beneficiary (2), choose Khaled Nabil.
   await page
