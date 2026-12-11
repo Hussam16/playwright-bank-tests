@@ -56,7 +56,9 @@
         result.textContent = 'Please choose a beneficiary and enter an amount';
         return;
       }
-      let msg = 'Transfer of EGP ' + amount + ' to ' + ben.options[ben.selectedIndex].text + ' submitted';
+      const speed = document.querySelector('input[name="speed"]:checked').value;
+      const shown = speed === 'instant' ? Number(amount) + 5 : amount;
+      let msg = 'Transfer of EGP ' + shown + ' to ' + ben.options[ben.selectedIndex].text + ' submitted';
       if (document.querySelector('input[name="speed"]:checked').value === 'instant') msg += ' (instant)';
       if (document.getElementById('save-favorite').checked) msg += ' and saved to favorites';
       const lang = document.getElementById('lang').textContent;
