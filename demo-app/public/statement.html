@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Demo Bank - Statement</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>Demo Bank</header>
+  <main class="wide">
+    <h1>Account statement</h1>
+    <p>Current account 1002003004 · December 2026</p>
+    <table>
+      <thead><tr><th>Date</th><th>Description</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td>2026-12-01</td><td>Salary</td><td class="credit">+15,000.00</td></tr>
+        <tr><td>2026-12-02</td><td>Electricity bill</td><td class="debit">-850.00</td></tr>
+        <tr><td>2026-12-03</td><td>Transfer to Ahmed</td><td class="debit">-2,000.00</td></tr>
+      </tbody>
+    </table>
+    <p class="balance-line">Closing balance: <strong>EGP 25,000.00</strong></p>
+    <a href="statement-dec-2026.csv" download class="nav-link">Download statement (CSV)</a>
+  </main>
+</body>
+</html>

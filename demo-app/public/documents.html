@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Demo Bank - Documents</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>Demo Bank</header>
+  <main>
+    <h1>Upload documents</h1>
+    <p>Upload a copy of your national ID (PDF, JPG or PNG).</p>
+    <label for="id-doc">ID document</label>
+    <input type="file" id="id-doc" accept=".pdf,.jpg,.png">
+    <button type="button" onclick="upload()">Upload</button>
+    <p id="upload-result" role="status"></p>
+  </main>
+  <script>
+    function upload() {
+      const out = document.getElementById('upload-result');
+      const file = document.getElementById('id-doc').files[0];
+      if (!file) { out.textContent = 'Please choose a file'; return; }
+      if (!/\.(pdf|jpg|png)$/i.test(file.name)) { out.textContent = 'Only PDF, JPG or PNG files are allowed'; return; }
+      out.textContent = 'Uploaded: ' + file.name + ' (' + Math.max(1, Math.round(file.size / 1024)) + ' KB)';
+    }
+  </script>
+</body>
+</html>

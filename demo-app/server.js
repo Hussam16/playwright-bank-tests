@@ -15,7 +15,7 @@ http.createServer((req, res) => {
     res.writeHead(404);
     return res.end('Not found');
   }
-  const type = full.endsWith('.css') ? 'text/css' : full.endsWith('.js') ? 'text/javascript' : 'text/html';
+  const type = full.endsWith('.css') ? 'text/css' : full.endsWith('.js') ? 'text/javascript' : full.endsWith('.csv') ? 'text/csv' : 'text/html';
   res.writeHead(200, { 'Content-Type': type });
   fs.createReadStream(full).pipe(res);
 }).listen(PORT, () => console.log(`Demo bank running on http://localhost:${PORT}`));
