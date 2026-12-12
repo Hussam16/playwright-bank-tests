@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Secure code</title>
+  <link rel="stylesheet" href="style.css">
+  <style>body{background:#fff;padding:10px}</style>
+</head>
+<body>
+  <label for="otp">One-time code</label>
+  <input id="otp" inputmode="numeric" maxlength="6" placeholder="6 digits">
+  <button type="button" onclick="verify()">Verify</button>
+  <p id="otp-result" role="status"></p>
+  <script>
+    function verify() {
+      const ok = document.getElementById('otp').value === '123456';
+      document.getElementById('otp-result').textContent = ok ? 'Code verified — transfer confirmed' : 'Wrong code — try again';
+    }
+  </script>
+</body>
+</html>

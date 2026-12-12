@@ -42,11 +42,20 @@
         </div>
       </div>
       <button type="submit" data-testid="submit-transfer">Send</button>
-      <button type="button" class="btn-cancel" onclick="location.href='dashboard.html'">Cancel</button>
+      <button type="button" class="btn-cancel" onclick="cancelTransfer()">Cancel</button>
     </form>
     <p id="result" role="status"></p>
   </main>
   <script>
+    // Cancel asks first (a browser confirm dialog). OK → back to the dashboard. Cancel → stay.
+    function cancelTransfer() {
+      if (confirm('Cancel this transfer? Everything you entered will be cleared.')) {
+        location.href = 'dashboard.html';
+      } else {
+        document.getElementById('result').textContent = 'Transfer not cancelled';
+      }
+    }
+
     document.getElementById('transfer-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const ben = document.getElementById('beneficiary');
