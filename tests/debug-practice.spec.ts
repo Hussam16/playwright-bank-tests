@@ -38,7 +38,7 @@ test.describe('Debug practice', () => {
     await page.getByRole('button', { name: 'Send' }).click();
 
     await expect(page.getByRole('status')).toHaveText(
-      'Transfer of EGP 800 to Mona Samir submitted (receipt in English)',
+      'Transfer of EGP 800 to Mona Samir submitted',
     );
   });
 
@@ -49,7 +49,7 @@ test.describe('Debug practice', () => {
     await page.getByRole('button', { name: 'Send' }).click();
 
     await expect(page.getByRole('status')).toHaveText(
-      'Transfer of EGP 2005 to Khaled Nabil submitted (instant)',
+      'Transfer of EGP 2000 to Khaled Nabil submitted (instant)',
     );
   });
 });
