@@ -14,7 +14,7 @@ test.describe('Debug practice', () => {
   test('DBG-01 — Transfer with the receipt in Arabic', async ({ page }) => {
     await page.getByLabel('To beneficiary').selectOption({ label: 'Ahmed Ali' });
     await page.getByLabel('Amount').fill('300');
-    await page.getByRole('combobox').click();
+    await page.getByRole('combobox', { name: 'Receipt language' }).click();
     await page.getByRole('option', { name: 'Arabic' }).click();
     await page.getByRole('button', { name: 'Send' }).click();
 
@@ -25,7 +25,7 @@ test.describe('Debug practice', () => {
 
   test('DBG-02 — Error when the amount is missing', async ({ page }) => {
     await page.getByLabel('To beneficiary').selectOption({ label: 'Khaled Nabil' });
-    await page.getByRole('button', { name: 'Submit' }).click();
+    await page.getByRole('button', { name: 'Send' }).click();
 
     await expect(page.getByRole('status')).toHaveText(
       'Please choose a beneficiary and enter an amount',
@@ -49,7 +49,7 @@ test.describe('Debug practice', () => {
     await page.getByRole('button', { name: 'Send' }).click();
 
     await expect(page.getByRole('status')).toHaveText(
-      'Transfer of EGP 2000 to Khaled Nabil submitted (instant)',
+      'Transfer of EGP 2005 to Khaled Nabil submitted (instant)',
     );
   });
 });
