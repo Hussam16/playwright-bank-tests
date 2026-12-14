@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import * as fs from "node:fs";
 
 test.describe("Transfer — cancel dialog", () => {
   test.beforeEach(async ({ page }) => {
@@ -103,7 +104,13 @@ test("TC-L12-08 — Download the statement", async ({ page }) => {
   await page.goto("/statement.html");
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download statement (CSV)" }).click();
-    const download = await downloadPromise;
-    await expect(download.suggestedFilename()).toBe("statement-dec-2026.csv");
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("statement-dec-2026.csv");
 
+  await download.saveAs("test-results/" + download.suggestedFilename());
+  const text = fs.readFileSync(
+    "test-results/" + download.suggestedFilename(),
+    "utf8",
+  );
+  expect(text).toContain("Electricity bill,-850.00");
 });
