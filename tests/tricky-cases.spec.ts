@@ -16,6 +16,7 @@ test.describe("Transfer — cancel dialog", () => {
 
     await page.getByRole("button", { name: "Cancel" }).click();
     await expect(page.getByRole("status")).toHaveText("Transfer not cancelled");
+        await expect(page).toHaveURL(/transfer\.html/);
   });
   test("TC-L12-02 — Cancel transfer, confirm it", async ({ page }) => {
     // save the message, accept, check AFTER the click
