@@ -1,48 +1,51 @@
 import { test, expect } from "@playwright/test";
-
-test.beforeEach("Open start URL", async ({ page }) => {
-  await page.goto("/transfer.html");
-});
+import { TransferPage } from "../pages/TransferPage";
 
 test.describe("Transfer Validation Tests", () => {
-  test("TC-TRF-03 — Send an empty form", async ({ page }) => {
+  let transferPage: TransferPage;
+
+  test.beforeEach("Open start URL", async ({ page }) => {
+    transferPage = new TransferPage(page);
+    await transferPage.goto();
+  });
+
+  test("TC-TRF-03 — Send an empty form", async () => {
     // click Send (9)
-    await page.getByRole("button", { name: "Send" }).click();
+    await transferPage.send();
 
     // ER1
-    await expect(page.getByRole("status")).toHaveText(
+    await expect(transferPage.status).toHaveText(
       "Please choose a beneficiary and enter an amount",
     );
 
     // ER2
-    await expect(page.getByLabel("Amount")).toBeEmpty();
+    await expect(transferPage.amount).toBeEmpty();
 
     // ...
   });
 
-  test("TC-TRF-04 — Beneficiary chosen, amount missing", async ({ page }) => {
+  test("TC-TRF-04 — Beneficiary chosen, amount missing", async () => {
     // select beneficiary using label selector
-    await page
-      .getByLabel("To beneficiary")
-      .selectOption({ label: "Mona Samir" });
-    await page.getByRole("button", { name: "Send" }).click();
-    await expect(page.getByRole("status")).toHaveText(
+    await transferPage.chooseBeneficiary("Mona Samir");
+
+    await transferPage.send();
+    await expect(transferPage.status).toHaveText(
       "Please choose a beneficiary and enter an amount",
     );
-    await expect(page.getByLabel("To beneficiary")).toHaveValue("mona");
+    await expect(transferPage.beneficiary).toHaveValue("mona");
 
     // ...
   });
 
-  test("TC-TRF-05 — Amount typed, beneficiary missing", async ({ page }) => {
-    await page.getByLabel("Amount").fill("750");
-    await page.getByRole("button", { name: "Send" }).click();
+  test("TC-TRF-05 — Amount typed, beneficiary missing", async () => {
+    await transferPage.enterAmount("750");
+    await transferPage.send();
 
-    await expect(page.getByRole("status")).toHaveText(
+    await expect(transferPage.status).toHaveText(
       "Please choose a beneficiary and enter an amount",
     );
-    await expect(page.getByLabel("Amount")).toHaveValue("750");
-    await expect(page.getByLabel("To beneficiary")).toHaveValue("");
+    await expect(transferPage.amount).toHaveValue("750");
+    await expect(transferPage.beneficiary).toHaveValue("");
 
     // ...
   });
